@@ -11,22 +11,33 @@ The official Arsenal wiki page gives a good introduction to using the 'vanilla' 
 
 === Unrestricted Arsenal ===
 {| class="wikitable"
-!
-!@XLA_FixedArsenal
-!'vanilla' Arma 3
-|-
 |Opening (unrestricted) arsenal. 
 
 Will open arsenal where executed.
 
 Useful in the debug console or as part of scripts.
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  ["Open",true] spawn xla_fnc_arsenal;
+|-
+!'vanilla' Arma 3
+|-
 |
  ["Open",true] spawn BIS_fnc_arsenal;
-|-
+|}
+
+{| class="wikitable"
 |Creating an 'arsenal crate'.
 (Explanation of Parameters) 
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  ["AmmoboxInit",[<box>,<allowAll>,<condition>,<text>,<allowEquipped>]] spawn xla_fnc_arsenal;
 * box: Object - ammo box on which the action will be added
@@ -40,6 +51,9 @@ Useful in the debug console or as part of scripts.
 ** Set to true to add players current equipment to available equipment (default: true)
 ** It is recommended to set this to false when allowAll is false. Makes whitelisting rules easier to understand.
 ***
+|-
+!'vanilla' Arma 3
+|-
 |
  ["AmmoboxInit",[<box>,<allowAll>,<condition>]] spawn BIS_fnc_arsenal;
 * box: Object - ammo box on which the action will be added
@@ -48,12 +62,22 @@ Useful in the debug console or as part of scripts.
 * condition (Optional): Condition for showing the Arsenal action (default: {true})
 ** Passed arguments are the same as in addAction condition, i.e., ''_target'' - the box, ''_this'' - caller
 **
-|-
+|}
+
+{| class="wikitable"
 |Example: Unrestricted crate.
 
 In case of modded version also with custom text.
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  ["AmmoboxInit",[this,true,{true},"<t color='#45B6EA'>Open Arsenal")]] spawn xla_fnc_arsenal;
+|-
+!'vanilla' Arma 3
+|-
 |
  ["AmmoboxInit",[this,true,{true})]] spawn BIS_fnc_arsenal;
 |}
@@ -63,11 +87,12 @@ The arsenal has an option to restrict the items that are available (N.B. there w
 
 This is done via a system dubbed 'virtual cargo' (internally implemented as arrays of classnames held in the ammocrate's object namespace and/or the mission namespace). This virtual cargo can be manipulated with various functions:
 {| class="wikitable"
-!
-!@XLA_FixedArsenal
-!'vanilla' Arma 3
-|-
 |Generic Add Function Call (same for all types)
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  [<target>,<classes>,<isGlobal>,<addAction>] call xla_fnc_addVirtualWeaponCargo;
 * target: Object or Namespace - ammo box to which classes will be added. 
@@ -82,7 +107,9 @@ This is done via a system dubbed 'virtual cargo' (internally implemented as arra
 '''Returned value: ''' Array of Arrays: All virtual items within the target's space 
 
 in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
-
+|-
+!'vanilla' Arma 3
+|-
 |
  [<target>,<classes>,<isGlobal>,<addAction>] call BIS_fnc_addVirtualWeaponCargo;
 * target: Object or Namespace - ammo box to which classes will be added. 
@@ -96,8 +123,15 @@ in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
 '''Returned value:''' Array of Arrays: All virtual items within the target's space 
 
 in format [<items>,<weapons>,<magazines>,<backpacks>]
-|-
+|}
+
+{| class="wikitable"
 |Generic Remove Function Call (same for all types)
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  [<target>,<classes>,(<isGlobal>)] call xla_fnc_removeVirtualWeaponCargo;
 * target: Object or Namespace - ammo box from which classes will be removed.
@@ -107,7 +141,9 @@ in format [<items>,<weapons>,<magazines>,<backpacks>]
 '''Returned value:''' Array of Arrays: All virtual items within the target's space 
 
 in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
-
+|-
+!'vanilla' Arma 3
+|-
 |
  [<target>,<classes>,(<isGlobal>)] call BIS_fnc_removeVirtualWeaponCargo;
 * target: Object or Namespace - ammo box from which classes will be removed.
@@ -117,16 +153,23 @@ in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
 '''Returned value:''' Array of Arrays: All virtual items within the target's space 
 
 in format [<items>,<weapons>,<magazines>,<backpacks>]
-
-|-
+|}
+{| class="wikitable"
 |Generic Get Function Call (same for all types)
+|-
+|
+|-
+!@XLA_FixedArsenal
+|-
 |
  [<target>] call xla_fnc_getVirtualWeaponCargo;
 * target: Object or Namespace - ammo box from which classes will be removed
 '''Returned value:''' Array of Arrays: All virtual items within the target's space 
 
 in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
-
+|-
+!'vanilla' Arma 3
+|-
 |
  [<target>] call BIS_fnc_getVirtualWeaponCargo;
 * target: Object or Namespace - ammo box from which classes will be removed
@@ -134,7 +177,10 @@ in format [<items>,<weapons>,<magazines>,<backpacks>,<sides>]
 
 in format [<items>,<weapons>,<magazines>,<backpacks>]
 |}
-Instead of "Weapon" in the function names you can substitute "Weapon", "Magazine","Item", "Backpack" or "Side" (Side is only an option in the modded version and will be explained shortly).
+
+Instead of "Weapon" in the function names you can substitute "Weapon", "Magazine","Item", "Backpack" or "Side" 
+
+(Side is only an option in the modded version and will be explained shortly).
 {| class="wikitable"
 !
 !Usage
